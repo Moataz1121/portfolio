@@ -1,8 +1,13 @@
-import ThemeToggle from "@/components/ThemeToggle";
-import RevealOnScroll from "@/components/RevealOnScroll";
-import ProjectCard from "@/components/ProjectCard";
+import Nav from "@/components/Nav";
+import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
+import ScrollText from "@/components/ScrollText";
+import SectionHeading from "@/components/SectionHeading";
 import TechStack from "@/components/TechStack";
-import ExperienceTabs from "@/components/ExperienceTabs";
+import Timeline from "@/components/Timeline";
+import Contact from "@/components/Contact";
+import { FeaturedProject, ProjectCard } from "@/components/ProjectCard";
+import { Reveal } from "@/components/motion/Reveal";
 import { experience, links, projects, skills } from "@/data/content";
 
 export default function Home() {
@@ -11,107 +16,88 @@ export default function Home() {
 
   return (
     <>
-      <RevealOnScroll />
-      <header className="nav">
-        <div className="wrap nav-inner">
-          <a href="#top" className="logo">moataz<span>.</span></a>
-          <nav className="links" aria-label="Primary">
-            <a href="#about">About</a>
-            <a href="#tech">Tech</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#skills">Practices</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <ThemeToggle />
-        </div>
-      </header>
+      <Nav />
 
-      <main id="top">
-        <section className="hero wrap">
-          <p className="eyebrow"><span className="dot" /> Available for new opportunities</p>
-          <h1>
-            Hi, I&apos;m Moataz.<br />
-            <span className="muted">I build scalable backends<br />and the products on top of them.</span>
-          </h1>
-          <p className="lead">
-            Full Stack & Backend Engineer specializing in PHP and Laravel — SaaS platforms, RESTful APIs and third-party integrations, with modern frontend work in Next.js and React. Based in Cairo, Egypt.
-          </p>
-          <div className="cta">
-            <a className="btn primary" href="#projects">View my work</a>
-            <a className="btn" href={`mailto:${links.email}`}>Get in touch</a>
-          </div>
-          <dl className="stats">
-            <div><dt>3+</dt><dd>Years building production systems</dd></div>
-            <div><dt>SaaS</dt><dd>OTA, CRM, ERP & marketplaces</dd></div>
-            <div><dt>Laravel</dt><dd>Primary stack, Next.js on the front</dd></div>
-          </dl>
-        </section>
+      <main id="main">
+        <Hero email={links.email} />
+        <Marquee />
 
-        <section id="about" className="wrap section">
-          <h2 className="section-title"><span>01</span> About</h2>
+        <section id="about" className="section wrap" aria-labelledby="about-title">
+          <SectionHeading index="01" label="About" id="about-title">
+            Backend first, <em>product</em> minded.
+          </SectionHeading>
           <div className="about">
-            <p>I&apos;m a Full Stack Engineer with a backend focus. I enjoy turning messy business problems into reliable, well-structured systems — from designing database schemas and APIs to integrating external providers and shipping clean dashboards.</p>
-            <p>I&apos;ve worked on a travel SaaS platform, a multi-country coupon marketplace, and a range of business systems. I care about performance, maintainable code and software that keeps working in production.</p>
-            <p className="small">Graduate of the <strong>ITI</strong> Full Stack Web Development (PHP) program · B.Sc. Computer Science, Shorouk Academy.</p>
+            <ScrollText
+              accent={["reliable", "well-structured"]}
+              text="I turn messy business problems into reliable, well-structured systems — from database schemas and APIs to the integrations and dashboards on top."
+            />
+            <div className="about-side">
+              <Reveal>
+                <p>
+                  I&apos;m a Full Stack Engineer with a backend focus. I&apos;ve worked on a travel SaaS platform, a
+                  multi-country coupon marketplace and a range of business systems. I care about performance,
+                  maintainable code and software that keeps working in production.
+                </p>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <dl className="facts">
+                  <div><dt>Based in</dt><dd>Cairo, Egypt</dd></div>
+                  <div><dt>Focus</dt><dd>Backend · SaaS · Integrations</dd></div>
+                  <div><dt>Education</dt><dd>ITI Full Stack (PHP) · B.Sc. Computer Science, Shorouk Academy</dd></div>
+                  <div><dt>Languages</dt><dd>{skills.Languages.join(" · ")}</dd></div>
+                </dl>
+              </Reveal>
+            </div>
           </div>
         </section>
 
-        <section id="tech" className="wrap section">
-          <h2 className="section-title"><span>02</span> Technologies</h2>
-          <TechStack />
-        </section>
-
-        <section id="projects" className="wrap section">
-          <h2 className="section-title"><span>03</span> Selected Projects</h2>
-          {featured.map((p) => (
-            <div key={p.title} className="projects-featured">
-              <ProjectCard p={p} />
-            </div>
-          ))}
-          <div className="grid">
-            {rest.map((p) => (
-              <ProjectCard key={p.title} p={p} />
+        <section id="work" className="section wrap" aria-labelledby="work-title">
+          <SectionHeading index="02" label="Selected work" id="work-title">
+            Systems running in <em>production.</em>
+          </SectionHeading>
+          <div className="cases">
+            {featured.map((p, i) => (
+              <FeaturedProject key={p.title} p={p} index={i} total={featured.length} />
+            ))}
+          </div>
+          <Reveal>
+            <p className="kicker more-kicker">More projects</p>
+          </Reveal>
+          <div className="cards">
+            {rest.map((p, i) => (
+              <ProjectCard key={p.title} p={p} delay={i * 0.08} />
             ))}
           </div>
         </section>
 
-        <section id="experience" className="wrap section">
-          <h2 className="section-title"><span>04</span> Experience</h2>
-          <ExperienceTabs items={experience} />
-        </section>
-
-        <section id="skills" className="wrap section">
-          <h2 className="section-title"><span>05</span> Practices & Languages</h2>
-          <div className="skills">
-            {Object.entries(skills).map(([group, items]) => (
-              <div key={group}>
-                <h4>{group}</h4>
-                <ul className="chips">{items.map((s) => <li key={s}>{s}</li>)}</ul>
-              </div>
-            ))}
+        <section id="experience" className="section section-alt" aria-labelledby="xp-title">
+          <div className="wrap">
+            <SectionHeading index="03" label="Experience" id="xp-title">
+              Where I&apos;ve <em>shipped.</em>
+            </SectionHeading>
+            <Timeline items={experience} />
           </div>
         </section>
 
-        <section id="contact" className="wrap section">
-          <div className="contact">
-            <h2>Let&apos;s build something together.</h2>
-            <p>I&apos;m open to full-time roles and interesting projects. The fastest way to reach me is email.</p>
-            <div className="cta">
-              <a className="btn primary" href={`mailto:${links.email}`}>{links.email}</a>
-              <a className="btn" href={`tel:${links.phone}`}>{links.phoneLabel}</a>
-            </div>
-            <div className="socials">
-              <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
-          </div>
+        <section id="stack" className="section wrap" aria-labelledby="stack-title">
+          <SectionHeading index="04" label="Stack" id="stack-title">
+            Tools I <em>reach for.</em>
+          </SectionHeading>
+          <TechStack practices={skills.Practices} />
+        </section>
+
+        <section id="contact" className="section wrap" aria-labelledby="contact-title">
+          <Contact links={links} />
         </section>
       </main>
 
-      <footer className="wrap foot">
+      <footer className="foot wrap">
         <span>© {new Date().getFullYear()} Moataz Ibrahim</span>
-        <span>Cairo, Egypt</span>
+        <span className="foot-mid">Designed &amp; built in Cairo</span>
+        <a href="#top" className="foot-top">
+          Back to top
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </a>
       </footer>
     </>
   );
