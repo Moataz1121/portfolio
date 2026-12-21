@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type Links = { email: string; phone: string; phoneLabel: string; github: string; linkedin: string };
+type Links = { email: string; phone: string; phoneLabel: string; github: string; linkedin: string; cv: string };
 
 export default function Contact({ links }: { links: Links }) {
   const [copied, setCopied] = useState(false);
@@ -24,6 +24,7 @@ export default function Contact({ links }: { links: Links }) {
     { k: "Phone", v: links.phoneLabel, href: `tel:${links.phone}` },
     { k: "GitHub", v: "github.com/Moataz1121", href: links.github, ext: true },
     { k: "LinkedIn", v: "Moataz Ibrahim", href: links.linkedin, ext: true },
+    { k: "Résumé", v: "Download CV · PDF", href: links.cv, dl: true },
   ];
 
   return (
@@ -80,7 +81,7 @@ export default function Contact({ links }: { links: Links }) {
       <ul className="contact-rows">
         {rows.map((r) => (
           <li key={r.k}>
-            <a href={r.href} {...(r.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            <a href={r.href} {...(r.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...(r.dl ? { download: "Moataz-Ibrahim-CV.pdf" } : {})}>
               <span className="cr-k">{r.k}</span>
               <span className="cr-v">{r.v}</span>
               <svg className="cr-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>

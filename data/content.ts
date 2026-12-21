@@ -155,4 +155,5 @@ export const links = {
   phoneLabel: "+20 112 624 0502",
   github: "https://github.com/Moataz1121",
   linkedin: "https://www.linkedin.com/in/moataz-ibrahim-b458a2224/",
+  cv: "/cv/Moataz-Ibrahim-CV.pdf",
 };
