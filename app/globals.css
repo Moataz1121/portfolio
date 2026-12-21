@@ -451,7 +451,7 @@ strong { color: var(--text); font-weight: 600; }
 .email::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); transform: scaleX(0.25); transform-origin: 0 50%; transition: transform 0.5s var(--ease); }
 .email:hover::after, .email:focus-visible::after { transform: scaleX(1); }
 .copy { min-width: 124px; justify-content: center; overflow: hidden; }
-.contact-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; border-top: 1px solid var(--line); }
+.contact-rows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; border-top: 1px solid var(--line); }
 .contact-rows a { position: relative; display: grid; gap: 4px; padding: 22px 40px 6px 0; }
 .contact-rows li + li a { padding-left: 24px; border-left: 1px solid var(--line); }
 .cr-k { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
@@ -535,3 +535,10 @@ strong { color: var(--text); font-weight: 600; }
 
 /* Short viewports: the scroll cue would sit on top of the stats. */
 @media (max-height: 960px) { .scroll-cue { display: none; } }
+
+/* CV download */
+.btn-link { border-color: transparent; padding: 0 14px; color: var(--muted); }
+.btn-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.nav-cv { gap: 6px; padding: 0 14px; }
+.sheet-cv { margin-top: 32px; width: 100%; justify-content: center; }
+@media (min-width: 901px) and (max-width: 1080px) { .contact-rows { grid-template-columns: repeat(2, 1fr); } .contact-rows li:nth-child(3) a { padding-left: 0; border-left: 0; } .contact-rows li:nth-child(n+3) a { border-top: 1px solid var(--line); } }

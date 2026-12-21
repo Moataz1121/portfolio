@@ -16,10 +16,10 @@ export default function Home() {
 
   return (
     <>
-      <Nav />
+      <Nav cv={links.cv} />
 
       <main id="main">
-        <Hero email={links.email} />
+        <Hero email={links.email} cv={links.cv} />
         <Marquee />
 
         <section id="about" className="section wrap" aria-labelledby="about-title">

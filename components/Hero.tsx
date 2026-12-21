@@ -45,7 +45,7 @@ function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
   return <span ref={ref}>{`${to}${suffix}`}</span>;
 }
 
-export default function Hero({ email }: { email: string }) {
+export default function Hero({ email, cv }: { email: string; cv: string }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -104,7 +104,11 @@ export default function Hero({ email }: { email: string }) {
               See selected work
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5l5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </a>
-            <a className="btn btn-ghost" href={`mailto:${email}`}>Get in touch</a>
+            <a className="btn btn-ghost" href={cv} download="Moataz-Ibrahim-CV.pdf">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              Download CV
+            </a>
+            <a className="btn btn-link" href={`mailto:${email}`}>Get in touch</a>
           </motion.div>
 
           <motion.dl

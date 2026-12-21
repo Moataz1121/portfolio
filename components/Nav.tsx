@@ -12,7 +12,7 @@ const LINKS = [
   { id: "contact", label: "Contact" },
 ];
 
-export default function Nav() {
+export default function Nav({ cv }: { cv: string }) {
   const [active, setActive] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -81,6 +81,10 @@ export default function Nav() {
 
           <div className="nav-actions">
             <ThemeToggle />
+            <a href={cv} download="Moataz-Ibrahim-CV.pdf" className="btn btn-sm btn-ghost nav-cv" aria-label="Download CV (PDF)">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <span>CV</span>
+            </a>
             <a href="#contact" className="btn btn-sm btn-primary nav-cta">Hire me</a>
             <button
               type="button"
@@ -122,6 +126,18 @@ export default function Nav() {
                   </motion.li>
                 ))}
               </ul>
+              <motion.a
+                href={cv}
+                download="Moataz-Ibrahim-CV.pdf"
+                className="btn btn-primary sheet-cv"
+                onClick={() => setOpen(false)}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.05 + LINKS.length * 0.05, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                Download CV (PDF)
+              </motion.a>
             </nav>
           </motion.div>
         )}
